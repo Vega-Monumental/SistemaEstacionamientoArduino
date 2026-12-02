@@ -637,18 +637,24 @@ namespace SistemaEstacionamiento
         {
             Console.WriteLine("╔════════════════════════════════════════════════╗");
             Console.WriteLine("║    SISTEMA DE CONTROL DE ACCESO VEHICULAR      ║");
-            Console.WriteLine("║               Versión 2.0 - JSON               ║");
+            Console.WriteLine("║               Versión 4.0 - JSON               ║");
             Console.WriteLine("╚════════════════════════════════════════════════╝");
             Console.WriteLine();
 
             // Mostrar puertos disponibles
-            await MostrarPuertosDisponibles();
-
-            // Seleccionar puerto
-            Console.Write("Ingrese el puerto COM (ej: COM3): ");
-            string puerto = Console.ReadLine();
-            if (string.IsNullOrEmpty(puerto))
-                puerto = "COM3";
+            string puerto = ConfigPuertos.Get("COM");
+            if (string.IsNullOrWhiteSpace(puerto))
+            {
+                await MostrarPuertosDisponibles();
+                Console.Write("Ingrese el puerto COM (ej: COM3): ");
+                puerto = Console.ReadLine();
+                if (string.IsNullOrEmpty(puerto))
+                    puerto = "COM3";
+            }
+            else
+            {
+                Console.WriteLine($"Puerto COM obtenido de archivo de configuración: {puerto}");
+            }
 
             // Inicializar sistema
             controlAcceso = new ControlAccesoVehicularJSON(puerto);

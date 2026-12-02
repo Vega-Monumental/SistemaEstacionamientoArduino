@@ -20,7 +20,7 @@ namespace SistemaEstacionamiento.Modelo
                     var Parametros = parametros.ObtenerParametros();
                     string BarreraDeterminada = Entrada ? Parametros.string_rele : Parametros.string_rele2;
                     int COM_rele = Parametros.COM_rele;
-                    string portName = "COM" + COM_rele;
+                    string portName = ConfigPuertos.Get("COM_RELE") ?? ("COM" + COM_rele);
 
                     // Crear una nueva instancia del puerto serial
                     barrera = new SerialPort(portName)
@@ -101,7 +101,7 @@ namespace SistemaEstacionamiento.Modelo
                     var Parametros = parametros.ObtenerParametros();
                     string BarreraDeterminada = Entrada ? Parametros.string_rele : Parametros.string_rele2;
                     int COM_rele = Parametros.COM_rele;
-                    string portName = "COM" + COM_rele;
+                    string portName = ConfigPuertos.Get("COM_RELE") ?? ("COM" + COM_rele);
 
                     // Usar 'using' para gestión automática de recursos
                     using (SerialPort barrera = new SerialPort(portName))

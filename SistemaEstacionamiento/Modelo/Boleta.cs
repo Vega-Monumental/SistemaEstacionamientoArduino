@@ -114,17 +114,14 @@ namespace SistemaEstacionamiento
         #region Método de impresión de ticket
         public bool PrintTicket(int num_ticket)
         {
-            string NOMBRE_IMPRESORA = ObtenerNombreImpresora();
-
-            Barcode ticket = new Barcode();
+           Barcode ticket = new Barcode();
 
             ticket.IncludeLabel = true;
             codigoBarrasTicket = ticket.Encode(TYPE.CODE128, num_ticket.ToString(), Color.Black, Color.White, 110, 110);
 
 
             pdPrint = new PrintDocument();
-            pdPrint.PrinterSettings.PrinterName = NOMBRE_IMPRESORA;
-            PaperSize ps = new PaperSize("", 250, 300);
+            PaperSize ps = new PaperSize("", 250, 500);
             if (pdPrint.PrinterSettings.IsValid)
             {
                 pdPrint.DocumentName = "TicketIngreso";
